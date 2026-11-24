@@ -148,10 +148,9 @@ int main() {
             // EXIT
             case 3:
                 cout << "\n====================================\n";
-                cout << "Thank you for using our system!\n";
-                cout << "Program Terminated.\n";
+                cout << "       Thank you for using our system!\n";
+                cout << "       Program Terminated.\n";
                 cout << "====================================\n";
-
                 running = false;
                 break;
 
