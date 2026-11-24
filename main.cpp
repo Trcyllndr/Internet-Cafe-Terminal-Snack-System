@@ -1,166 +1,253 @@
 #include <iostream>
-#include <string>
 #include <limits>
+#include <string>
+
+#include "security.h"   // MEMBER 2: Account registration, login, and security
+#include "admin.h"      // MEMBER 3: Admin dashboard and management functions
+#include "seller.h"     // MEMBER 4: Seller dashboard and sales functions
+#include "customer.h"   // MEMBER 5: Customer dashboard and computer rental functions
+
 using namespace std;
 
-// ======================================
-// ACCOUNT INFORMATION
-// ======================================
 
-struct Account {
-    string username;
-    string role;
-};
+// ============================================================
+// MEMBER 1 - PROJECT LEADER / SYSTEM INTEGRATION
+// RESPONSIBILITY: Main program, navigation, and integration.
+//
+// Tasks:
+// 1. Create the welcome screen.
+// 2. Create the main menu.
+// 3. Connect registration and login functions.
+// 4. Identify the account role after successful login.
+// 5. Redirect users to their respective dashboards.
+// 6. Ensure users can return to the main menu after logout.
+// 7. Test the entire program and fix integration errors.
+// ============================================================
 
-// ======================================
-// FUNCTION DECLARATIONS
-// These functions will be provided by
-// the other members of the group.
-// ======================================
 
-// Member 2 - Registration and Login
-void registerUser();
-bool loginUser(Account &account);
+// Function declarations
+void displayWelcomeScreen();
+void displayMainMenu();
+void handleRegistration();
+void handleLogin();
+void navigateToDashboard(const string& username, const string& role);
+int getMenuChoice(int minChoice, int maxChoice);
 
-// Admin dashboard
-void adminDashboard(const Account &account);
 
-// Seller dashboard
-void sellerDashboard(const Account &account);
+// ============================================================
+// MAIN FUNCTION
+// MEMBER 1: Responsible for the overall program execution.
+// ============================================================
 
-// User dashboard
-void userDashboard(const Account &account);
-
-// ======================================
-// WELCOME SCREEN
-// ======================================
-
-void welcomeScreen() {
-    cout << "\n========================================\n";
-    cout << "       INTERNET CAFE SYSTEM\n";
-    cout << "       AND TERMINAL SNACK SYSTEM\n";
-    cout << "========================================\n";
-    cout << " Welcome to our Internet Cafe!\n";
-    cout << "========================================\n";
-}
-
-// ======================================
-// MAIN MENU
-// ======================================
-
-void mainMenu() {
-    cout << "\n========== MAIN MENU ==========\n";
-    cout << "[1] Register\n";
-    cout << "[2] Login\n";
-    cout << "[3] Exit\n";
-    cout << "===============================\n";
-    cout << "Enter your choice: ";
-}
-
-// ======================================
-// ROLE-BASED DASHBOARD NAVIGATION
-// ======================================
-
-void dashboardNavigation(const Account &account) {
-
-    cout << "\nLogin successful!\n";
-    cout << "Welcome, " << account.username << "!\n";
-
-    if (account.role == "Admin" || account.role == "ADMIN") {
-
-        cout << "\nAccessing Admin Dashboard...\n";
-        adminDashboard(account);
-
-    }
-    else if (account.role == "Seller" || account.role == "SELLER") {
-
-        cout << "\nAccessing Seller Dashboard...\n";
-        sellerDashboard(account);
-
-    }
-    else if (account.role == "User" || account.role == "USER") {
-
-        cout << "\nAccessing User Dashboard...\n";
-        userDashboard(account);
-
-    }
-    else {
-
-        cout << "\nInvalid account role!\n";
-    }
-
-    cout << "\nYou have returned to the Main Menu.\n";
-}
-
-// ======================================
-// MAIN PROGRAM
-// ======================================
-
-int main() {
-
+int main()
+{
     int choice;
-    bool running = true;
 
-    welcomeScreen();
+    do
+    {
+        displayWelcomeScreen();
+        displayMainMenu();
 
-    while (running) {
+        choice = getMenuChoice(1, 3);
 
-        mainMenu();
-
-        if (!(cin >> choice)) {
-            cout << "\nInvalid input! Please enter a number.\n";
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            continue;
-        }
-
-        switch (choice) {
-
-            // REGISTER
+        switch (choice)
+        {
             case 1:
-                cout << "\n========== REGISTRATION ==========\n";
-
-                registerUser();
-
-                cout << "\nReturning to Main Menu...\n";
+                handleRegistration();
                 break;
 
-            // LOGIN
-            case 2: {
-                cout << "\n========== LOGIN ==========\n";
-
-                Account currentAccount;
-
-                if (loginUser(currentAccount)) {
-
-                    dashboardNavigation(currentAccount);
-
-                }
-                else {
-
-                    cout << "\nLogin failed!\n";
-                    cout << "Please check your username and password.\n";
-                }
-
+            case 2:
+                handleLogin();
                 break;
-            }
 
-            // EXIT
             case 3:
-                cout << "\n====================================\n";
-                cout << "       Thank you for using our system!\n";
-                cout << "       Program Terminated.\n";
-                cout << "====================================\n";
-                running = false;
-                break;
-
-            // INVALID CHOICE
-            default:
-                cout << "\nInvalid choice!\n";
-                cout << "Please select 1, 2, or 3.\n";
+                cout << "\nThank you for using CyberCafe Management System!\n";
+                cout << "Exiting program...\n";
                 break;
         }
-    }
+
+        if (choice != 3)
+        {
+            cout << "\nPress Enter to continue...";
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cin.get();
+        }
+
+    } while (choice != 3);
 
     return 0;
+}
+
+
+// ============================================================
+// WELCOME SCREEN
+// MEMBER 1
+//
+// Task:
+// Design and display the system title and welcome message.
+// ============================================================
+
+void displayWelcomeScreen()
+{
+    cout << "\n";
+    cout << "============================================\n";
+    cout << "       CYBERCAFE MANAGEMENT SYSTEM\n";
+    cout << "============================================\n";
+    cout << "       Computer Rental and Snack System\n";
+    cout << "============================================\n";
+}
+
+
+// ============================================================
+// MAIN MENU
+// MEMBER 1
+//
+// Task:
+// Display the available options:
+// 1. Register Account
+// 2. Login
+// 3. Exit
+// ============================================================
+
+void displayMainMenu()
+{
+    cout << "\n--------------- MAIN MENU -----------------\n";
+    cout << "[1] Register Account\n";
+    cout << "[2] Login\n";
+    cout << "[3] Exit\n";
+    cout << "--------------------------------------------\n";
+}
+
+
+// ============================================================
+// REGISTRATION HANDLER
+// MEMBER 1: Calls Member 2's registration function.
+//
+// MEMBER 2 - SECURITY AND ACCOUNT MANAGEMENT
+// Must implement registerAccount() in security.cpp.
+//
+// Member 2's responsibilities:
+// 1. Ask for a username and password.
+// 2. Validate registration information.
+// 3. Hash the password before saving it.
+// 4. Prevent duplicate usernames.
+// 5. Assign the appropriate default role.
+// 6. Save the account in users.txt.
+// ============================================================
+
+void handleRegistration()
+{
+    cout << "\n============= ACCOUNT REGISTRATION =============\n";
+
+    registerAccount();
+}
+
+
+// ============================================================
+// LOGIN HANDLER
+// MEMBER 1: Calls Member 2's login function.
+//
+// MEMBER 2 must implement loginAccount() in security.cpp.
+//
+// Member 2's responsibilities:
+// 1. Ask for username and password.
+// 2. Check the credentials against users.txt.
+// 3. Verify the password hash.
+// 4. Check account status.
+// 5. Handle failed login attempts.
+// 6. Record security events in security_logs.txt.
+// 7. Return the username and account role if successful.
+// ============================================================
+
+void handleLogin()
+{
+    string username;
+    string role;
+
+    cout << "\n================ ACCOUNT LOGIN =================\n";
+
+    if (loginAccount(username, role))
+    {
+        cout << "\nLogin successful!\n";
+        cout << "Welcome, " << username << "!\n";
+        cout << "Account Role: " << role << "\n";
+
+        navigateToDashboard(username, role);
+    }
+    else
+    {
+        cout << "\nLogin failed. Invalid username or password.\n";
+    }
+}
+
+
+// ============================================================
+// DASHBOARD NAVIGATION
+// MEMBER 1: Responsible for connecting all dashboards.
+//
+// MEMBER 3 - ADMIN
+// Must implement adminDashboard() in admin.cpp.
+//
+// MEMBER 4 - SELLER
+// Must implement sellerDashboard() in seller.cpp.
+//
+// MEMBER 5 - CUSTOMER
+// Must implement customerDashboard() in customer.cpp.
+//
+// Each member must ensure their dashboard has a logout option.
+// When logout is selected, their dashboard function should end
+// and return control to this main program.
+// ============================================================
+
+void navigateToDashboard(const string& username, const string& role)
+{
+    if (role == "Admin")
+    {
+        adminDashboard(username);
+    }
+    else if (role == "Seller")
+    {
+        sellerDashboard(username);
+    }
+    else if (role == "Customer")
+    {
+        customerDashboard(username);
+    }
+    else
+    {
+        cout << "\nError: Unknown account role.\n";
+    }
+}
+
+
+// ============================================================
+// INPUT VALIDATION
+// MEMBER 1
+//
+// Task:
+// Validate menu input to prevent invalid choices.
+// Accept only numbers within the specified range.
+// Handle letters and other invalid inputs safely.
+// ============================================================
+
+int getMenuChoice(int minChoice, int maxChoice)
+{
+    int choice;
+
+    while (true)
+    {
+        cout << "\nEnter your choice: ";
+
+        if (cin >> choice && choice >= minChoice && choice <= maxChoice)
+        {
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            return choice;
+        }
+
+        cout << "Invalid input. Please enter a number from "
+             << minChoice << " to " << maxChoice << ".\n";
+
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
 }
