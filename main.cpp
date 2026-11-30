@@ -1,7 +1,8 @@
 #include <iostream>
+#include <fstream>
 #include <limits>
 #include <string>
-
+#include <cstdio>
 #include "security.h"   // MEMBER 2: Account registration, login, and security
 #include "admin.h"      // MEMBER 3: Admin dashboard and management functions
 #include "seller.h"     // MEMBER 4: Seller dashboard and sales functions
