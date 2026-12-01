@@ -1,6 +1,11 @@
+
 #include <iostream>
-#include <limits>
+#include <fstream>
+#include <vector>
 #include <string>
+#include <limits>
+#include <iomanip>
+#include <cstdlib>
 
 #include "security.h"   // MEMBER 2: Account registration, login, and security
 #include "admin.h"      // MEMBER 3: Admin dashboard and management functions
@@ -251,3 +256,5 @@ int getMenuChoice(int minChoice, int maxChoice)
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
 }
+
+
